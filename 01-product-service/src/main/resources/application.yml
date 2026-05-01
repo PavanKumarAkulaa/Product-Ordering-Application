@@ -1,0 +1,30 @@
+server:
+  port: 9090
+
+#MongoDB Configss
+spring:
+  data:
+    mongodb:
+      database: product-service
+      host: localhost
+      port: 27017
+      
+  application:
+    name: product-service
+    
+  zipkin:
+    base-url: http://localhost:9411
+  sleuth:
+    sampler:
+      probability: 1.0
+
+#Swagger config issue
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+      
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka:password@localhost:9093/eureka  #eureka is username, password is passoword , key - value pair
